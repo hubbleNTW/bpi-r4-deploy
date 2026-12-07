@@ -133,31 +133,31 @@ jobs:
             "openwrt-mediatek-filogic-bananapi_bpi-r4-nand-snand-img.bin"
 
           # 4GB PoE
-          #make_release_dir rel-4gb-poe \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-squashfs-sysupgrade.itb" \
-          #  "bpi-r4-poe.itb" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-nvme-img.bin" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-sdcard.img.gz" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-emmc-img.bin" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-nand-snand-img.bin"
+          make_release_dir rel-4gb-poe \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-squashfs-sysupgrade.itb" \
+            "bpi-r4-poe.itb" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-nvme-img.bin" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-sdcard.img.gz" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-emmc-img.bin" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-nand-snand-img.bin"
 
           # 8GB non-poe
-          # make_release_dir rel-8gb \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-squashfs-sysupgrade.itb" \
-          #  "bpi-r4.itb" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-nvme-img.bin" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-sdcard.img.gz" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-emmc-img.bin" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-nand-8gb-snand-img.bin"
+          make_release_dir rel-8gb \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-squashfs-sysupgrade.itb" \
+            "bpi-r4.itb" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-nvme-img.bin" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-sdcard.img.gz" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-8gb-emmc-img.bin" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-nand-8gb-snand-img.bin"
 
           # 8GB PoE
-          # make_release_dir rel-8gb-poe \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-squashfs-sysupgrade.itb" \
-          #  "bpi-r4-poe.itb" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-nvme-img.bin" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-sdcard.img.gz" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-emmc-img.bin" \
-          #  "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-nand-8gb-snand-img.bin"
+          make_release_dir rel-8gb-poe \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-squashfs-sysupgrade.itb" \
+            "bpi-r4-poe.itb" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-nvme-img.bin" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-sdcard.img.gz" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-8gb-emmc-img.bin" \
+            "openwrt-mediatek-filogic-bananapi_bpi-r4-poe-nand-8gb-snand-img.bin"
 
           # The wired build also feeds the UniFi releases: the 8 GB wired
           # firmware plus the UniFi setup scripts.
@@ -190,13 +190,12 @@ jobs:
               || { echo "$1: U-Boot does not boot $2"; exit 1; }
             echo "$1: $2"
           }
-          #for DIR in rel-4gb rel-8gb; do
-          for DIR in rel-4gb; do
+          for DIR in rel-4gb rel-8gb; do
             check "$(ls $DIR/*-emmc-img.bin)" config-mt7988a-bananapi-bpi-r4
           done
-          #for DIR in rel-4gb-poe rel-8gb-poe; do
-          #  check "$(ls $DIR/*-emmc-img.bin)" config-mt7988a-bananapi-bpi-r4-poe
-          #done
+          for DIR in rel-4gb-poe rel-8gb-poe; do
+            check "$(ls $DIR/*-emmc-img.bin)" config-mt7988a-bananapi-bpi-r4-poe
+          done
           # NAND images: the U-Boot in the fip volume must match the board and
           # carry the NVMe boot that install-nvme.sh switches on.
           check_snand() {
@@ -206,13 +205,12 @@ jobs:
               || { echo "$1: NAND U-Boot has no boot_nvme"; exit 1; }
             echo "$1: $2, boot_nvme"
           }
-          # for DIR in rel-4gb rel-8gb; do
-          for DIR in rel-4gb; do
+          for DIR in rel-4gb rel-8gb; do
             check_snand "$(ls $DIR/*-snand-img.bin)" config-mt7988a-bananapi-bpi-r4
           done
-          #for DIR in rel-4gb-poe rel-8gb-poe; do
-          #  check_snand "$(ls $DIR/*-snand-img.bin)" config-mt7988a-bananapi-bpi-r4-poe
-          #done
+          for DIR in rel-4gb-poe rel-8gb-poe; do
+            check_snand "$(ls $DIR/*-snand-img.bin)" config-mt7988a-bananapi-bpi-r4-poe
+          done
 
       - name: Upload images as a workflow artifact
         uses: actions/upload-artifact@v4
@@ -222,12 +220,12 @@ jobs:
             rel-4gb/*.itb
             rel-4gb/openwrt-*-sdcard.img.gz
             rel-4gb/config.buildinfo
-          # rel-4gb-poe/*.itb
-          # rel-4gb-poe/openwrt-*-sdcard.img.gz
-          # rel-8gb/*.itb
-          # rel-8gb/openwrt-*-sdcard.img.gz
-          # rel-8gb-poe/*.itb
-          # rel-8gb-poe/openwrt-*-sdcard.img.gz
+            rel-4gb-poe/*.itb
+            rel-4gb-poe/openwrt-*-sdcard.img.gz
+            rel-8gb/*.itb
+            rel-8gb/openwrt-*-sdcard.img.gz
+            rel-8gb-poe/*.itb
+            rel-8gb-poe/openwrt-*-sdcard.img.gz
           if-no-files-found: error
           retention-days: 14
 
@@ -324,121 +322,121 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      #- name: Publish release-4gb-poe
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'standard')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-4gb-poe
-      #    name: "BPI-R4 4GB PoE WiFi (latest)"
-      #    body: |
-      #      Variant: standard (WiFi) | RAM: 4GB | PoE
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-4gb-poe/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-4gb-poe
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'standard')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-4gb-poe
+          name: "BPI-R4 4GB PoE WiFi (latest)"
+          body: |
+            Variant: standard (WiFi) | RAM: 4GB | PoE
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-4gb-poe/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-8gb-standard
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'standard')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-8gb-standard
-      #    name: "BPI-R4 8GB standard WiFi (latest)"
-      #    body: |
-      #      Variant: standard (WiFi) | RAM: 8GB
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-8gb/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-8gb-standard
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'standard')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-8gb-standard
+          name: "BPI-R4 8GB standard WiFi (latest)"
+          body: |
+            Variant: standard (WiFi) | RAM: 8GB
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-8gb/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-8gb-poe
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'standard')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-8gb-poe
-      #    name: "BPI-R4 8GB PoE WiFi (latest)"
-      #    body: |
-      #      Variant: standard (WiFi) | RAM: 8GB | PoE
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-8gb-poe/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-8gb-poe
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'standard')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-8gb-poe
+          name: "BPI-R4 8GB PoE WiFi (latest)"
+          body: |
+            Variant: standard (WiFi) | RAM: 8GB | PoE
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-8gb-poe/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-4gb-wired
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-4gb-wired
-      #    name: "BPI-R4 4GB wired (latest)"
-      #    body: |
-      #      Variant: wired (no WiFi) | RAM: 4GB
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-4gb-wired/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-4gb-wired
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-4gb-wired
+          name: "BPI-R4 4GB wired (latest)"
+          body: |
+            Variant: wired (no WiFi) | RAM: 4GB
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-4gb-wired/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-4gb-poe-wired
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-4gb-poe-wired
-      #    name: "BPI-R4 4GB PoE wired (latest)"
-      #    body: |
-      #      Variant: wired (no WiFi) | RAM: 4GB | PoE
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-4gb-poe-wired/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-4gb-poe-wired
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-4gb-poe-wired
+          name: "BPI-R4 4GB PoE wired (latest)"
+          body: |
+            Variant: wired (no WiFi) | RAM: 4GB | PoE
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-4gb-poe-wired/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-8gb-wired
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-8gb-wired
-      #    name: "BPI-R4 8GB wired (latest)"
-      #    body: |
-      #      Variant: wired (no WiFi) | RAM: 8GB
-      #     Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-8gb-wired/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-8gb-wired
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-8gb-wired
+          name: "BPI-R4 8GB wired (latest)"
+          body: |
+            Variant: wired (no WiFi) | RAM: 8GB
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-8gb-wired/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-8gb-poe-wired
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-8gb-poe-wired
-      #    name: "BPI-R4 8GB PoE wired (latest)"
-      #    body: |
-      #      Variant: wired (no WiFi) | RAM: 8GB | PoE
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-8gb-poe-wired/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-8gb-poe-wired
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-8gb-poe-wired
+          name: "BPI-R4 8GB PoE wired (latest)"
+          body: |
+            Variant: wired (no WiFi) | RAM: 8GB | PoE
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-8gb-poe-wired/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-8gb-wired-unifi
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-8gb-wired-unifi
-      #    name: "BPI-R4 8GB wired UniFi (latest)"
-      #    body: |
-      #      Variant: wired (no WiFi) | RAM: 8GB | UniFi stack
-      #      Includes: unifi-setup.sh, unifi-network-setup.sh, rc.local, rc-network.sh
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-8gb-unifi/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-8gb-wired-unifi
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-8gb-wired-unifi
+          name: "BPI-R4 8GB wired UniFi (latest)"
+          body: |
+            Variant: wired (no WiFi) | RAM: 8GB | UniFi stack
+            Includes: unifi-setup.sh, unifi-network-setup.sh, rc.local, rc-network.sh
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-8gb-unifi/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish release-8gb-poe-wired-unifi
-      #  if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    tag_name: release-8gb-poe-wired-unifi
-      #    name: "BPI-R4 8GB PoE wired UniFi (latest)"
-      #    body: |
-      #      Variant: wired (no WiFi) | RAM: 8GB | PoE | UniFi stack
-      #      Includes: unifi-setup.sh, unifi-network-setup.sh, rc.local, rc-network.sh
-      #      Commit: ${{ github.event.inputs.repo_commit || github.sha }}
-      #    files: rel-8gb-poe-unifi/*
-      #  env:
-      #    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release-8gb-poe-wired-unifi
+        if: github.event.inputs.publish == 'true' && (github.event.inputs.variant == 'wired')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-8gb-poe-wired-unifi
+          name: "BPI-R4 8GB PoE wired UniFi (latest)"
+          body: |
+            Variant: wired (no WiFi) | RAM: 8GB | PoE | UniFi stack
+            Includes: unifi-setup.sh, unifi-network-setup.sh, rc.local, rc-network.sh
+            Commit: ${{ github.event.inputs.repo_commit || github.sha }}
+          files: rel-8gb-poe-unifi/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
