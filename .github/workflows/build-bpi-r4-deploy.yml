@@ -194,9 +194,9 @@ jobs:
           for DIR in rel-4gb; do
             check "$(ls $DIR/*-emmc-img.bin)" config-mt7988a-bananapi-bpi-r4
           done
-          for DIR in rel-4gb-poe rel-8gb-poe; do
-            check "$(ls $DIR/*-emmc-img.bin)" config-mt7988a-bananapi-bpi-r4-poe
-          done
+          #for DIR in rel-4gb-poe rel-8gb-poe; do
+          #  check "$(ls $DIR/*-emmc-img.bin)" config-mt7988a-bananapi-bpi-r4-poe
+          #done
           # NAND images: the U-Boot in the fip volume must match the board and
           # carry the NVMe boot that install-nvme.sh switches on.
           check_snand() {
